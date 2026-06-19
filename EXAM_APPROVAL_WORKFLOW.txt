@@ -1,0 +1,278 @@
+================================================================================
+                    EXAM APPROVAL WORKFLOW GUIDE
+================================================================================
+
+STEP 1: ADMIN CREATES EXAM
+────────────────────────────────────────────────────────────────────────────
+
+Admin clicks "Add Exam" button in Exams & Results
+
+Fills form:
+├─ Exam Name: "Mid-Term Examination"
+├─ Date: 2024-06-15
+├─ Class: Grade 5-A
+└─ Subjects: Math, English, Science, Social Studies
+
+Result: Exam created with status = "DRAFT" (gray badge)
+
+Visibility:
+├─ Admin: ✓ Can see
+├─ Teacher: ✓ Can see in Grades view
+└─ Parent: ✗ CANNOT see
+
+
+STEP 2: TEACHER ENTERS GRADES
+────────────────────────────────────────────────────────────────────────────
+
+Teacher navigates to "Grades" tab
+
+Actions:
+├─ Select exam: "Mid-Term Examination" (Draft)
+├─ Select subject: "Mathematics"
+├─ For each student:
+│  └─ Enter mark (0-100)
+│     - Mark 1: 85
+│     - Mark 2: 92
+│     - Mark 3: 78
+│     ...
+└─ Marks auto-save
+
+Status: Exam remains DRAFT ✓ (editable)
+
+Notes:
+├─ Teachers can edit any exam in DRAFT status
+├─ Cannot edit if status = LOCKED/APPROVED
+└─ Input fields become disabled after approval
+
+
+STEP 3: ADMIN REVIEWS RESULTS
+────────────────────────────────────────────────────────────────────────────
+
+Admin clicks on "Mid-Term Examination" to view results
+
+Page shows:
+├─ All students in class
+├─ All subjects
+├─ All marks entered
+├─ Auto-calculated grades
+├─ Class rank calculations
+└─ Performance statistics
+
+Admin can:
+├─ See all marks before approval
+├─ Verify calculations
+├─ Check for missing entries
+└─ (Optional) Edit if needed
+
+Status: Exam still DRAFT → Can still make changes
+
+
+STEP 4: ADMIN APPROVES RESULTS
+────────────────────────────────────────────────────────────────────────────
+
+Admin returns to Exams list
+
+For "Mid-Term Examination" (Draft status):
+
+╔════════════════════════════════════════════════════════════════╗
+║                    [Green ✓ Button]                           ║
+║              APPROVE AND LOCK RESULTS                         ║
+╚════════════════════════════════════════════════════════════════╝
+
+Admin clicks green checkmark
+
+System:
+├─ Sets status = "APPROVED"
+├─ Sets status = "LOCKED"
+├─ Records approvedBy = "Admin Name"
+├─ Records approvedAt = "2024-06-20"
+└─ Shows lock icon (🔒)
+
+Result: Exam status changes to LOCKED (amber badge)
+
+
+STEP 5: RESULTS NOW LOCKED
+────────────────────────────────────────────────────────────────────────────
+
+What happens:
+
+ADMIN SIDE:
+├─ Can see lock icon on exam
+├─ Delete button removed
+├─ Edit button disabled
+└─ Cannot make changes
+
+TEACHER SIDE:
+├─ In Grades view:
+│  └─ Sees message: "Results Locked - This exam has been approved"
+├─ All input fields DISABLED
+├─ Cannot change any marks
+└─ Cannot select this exam for editing
+
+PARENT SIDE:
+├─ In Report Card:
+│  ├─ ✓ NOW SEES: "Mid-Term Examination" results
+│  ├─ Shows all subject marks
+│  ├─ Shows grades
+│  ├─ Shows performance trend
+│  └─ Shows class rank
+
+
+STEP 6: PARENTS VIEW RESULTS
+────────────────────────────────────────────────────────────────────────────
+
+Parent logs in with access code
+
+Report Card displays:
+
+┌─────────────────────────────────────────────────────────────┐
+│ School Name - Term 1                                        │
+│ Student: Aisha Bello                                        │
+│ Class: Grade 5-A                                            │
+├─────────────────────────────────────────────────────────────┤
+│                                                             │
+│ Latest Exam: Mid-Term Examination                           │
+│ Overall Grade: B+                                           │
+│                                                             │
+│ Subject Marks:                                              │
+│ ├─ Mathematics: 85 → Grade A                               │
+│ ├─ English: 92 → Grade A+                                  │
+│ ├─ Science: 78 → Grade B                                   │
+│ └─ Social Studies: 88 → Grade A                            │
+│                                                             │
+│ Overall: 343/400 (85.8%)                                   │
+│ Class Rank: #5                                             │
+│                                                             │
+├─────────────────────────────────────────────────────────────┤
+│ Performance Trend:        Chart showing progress            │
+│ Attendance:               32/35 days present                │
+└─────────────────────────────────────────────────────────────┘
+
+Features:
+├─ Only approved exams shown
+├─ Clear display of marks and grades
+├─ Performance over time
+└─ Attendance summary
+
+
+================================================================================
+                          STATUS MATRIX
+================================================================================
+
+                    ADMIN   TEACHER   PARENT
+┌────────────────────────────────────────────────┐
+│ DRAFT Status (Gray)                            │
+├────────────────────────────────────────────────┤
+│ Can View:      ✓       ✓ (Grades)    ✗        │
+│ Can Edit:      ✓       ✓ (Grades)    ✗        │
+│ Can Delete:    ✓       ✗            ✗        │
+│ Can Approve:   ✓       ✗            ✗        │
+└────────────────────────────────────────────────┘
+
+                    ADMIN   TEACHER   PARENT
+┌────────────────────────────────────────────────┐
+│ LOCKED Status (Amber 🔒)                       │
+├────────────────────────────────────────────────┤
+│ Can View:      ✓       ✓ (Read-only) ✓        │
+│ Can Edit:      ✗       ✗            ✗        │
+│ Can Delete:    ✗       ✗            ✗        │
+│ Can Approve:   ✗       ✗            ✗        │
+└────────────────────────────────────────────────┘
+
+                    ADMIN   TEACHER   PARENT
+┌────────────────────────────────────────────────┐
+│ APPROVED Status (Green ✓)                      │
+├────────────────────────────────────────────────┤
+│ Can View:      ✓       ✓ (Read-only) ✓ (View) │
+│ Can Edit:      ✗       ✗            ✗        │
+│ Can Delete:    ✗       ✗            ✗        │
+│ Can Approve:   ✗       ✗            ✗        │
+└────────────────────────────────────────────────┘
+
+
+================================================================================
+                        KEY SECURITY FEATURES
+================================================================================
+
+1. DATA PROTECTION
+   ├─ Approved results CANNOT be deleted
+   ├─ Locked exams CANNOT be edited
+   ├─ Alert prevents accidental deletions
+   └─ Marks are permanent once approved
+
+2. PARENT PRIVACY
+   ├─ Draft exams completely hidden from parents
+   ├─ Only approved results visible
+   ├─ No partial data exposure
+   └─ Secure access via access code
+
+3. WORKFLOW CONTROL
+   ├─ Only admin can approve
+   ├─ Teachers can only edit draft exams
+   ├─ Once locked, no changes possible
+   └─ Approval tracked (who and when)
+
+4. AUDIT TRAIL
+   ├─ approvedBy: Name of approving admin
+   ├─ approvedAt: Date of approval
+   └─ Status history preserved
+
+
+================================================================================
+                          QUICK REFERENCE
+================================================================================
+
+ADMIN CHECKLIST:
+☐ Create exam in Exams view
+☐ Notify teachers to enter grades
+☐ Review all marks when complete
+☐ Click green ✓ to approve and lock
+☐ Inform parents results are ready
+☐ Archived in system permanently
+
+TEACHER CHECKLIST:
+☐ Go to Grades view
+☐ Select exam (must be Draft)
+☐ Select subject
+☐ Enter marks for all students
+☐ Marks auto-save
+☐ Wait for admin approval
+☐ Cannot edit after approval
+
+PARENT CHECKLIST:
+☐ Login with access code
+☐ View Report Card
+☐ See approved exam results
+☐ Check child's performance
+☐ Note areas needing improvement
+☐ Contact school if questions
+
+
+================================================================================
+                          TROUBLESHOOTING
+================================================================================
+
+Q: Why can't I see exam results?
+A: ✗ Exam is still in DRAFT status
+   Solution: Wait for admin approval
+
+Q: Why can't I edit marks?
+A: ✗ Exam has been LOCKED/APPROVED
+   Solution: Contact admin to unlock (future feature)
+
+Q: Why can't I delete this exam?
+A: ✗ Exam is APPROVED - data protection
+   Solution: Contact admin for assistance
+
+Q: Are results private?
+A: ✓ Yes! Each parent only sees their own child
+   ✓ Access controlled by unique access code
+
+Q: Can marks be changed after approval?
+A: ✗ No - approved results are locked
+   Solution: Contact admin for special handling
+
+
+================================================================================
+                    Status: PRODUCTION READY ✓
+================================================================================
